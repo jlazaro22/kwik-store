@@ -1,0 +1,18 @@
+# Development Image: only for running Node, Git and Prisma.
+FROM node:26-alpine
+
+RUN apk add --no-cache openssl && npm i -g pnpm
+
+WORKDIR /app
+
+COPY package.json pnpm-lock.yaml ./
+
+RUN pnpm install
+
+COPY . .
+
+# User "node" (uid 1000) from the official docker image.
+USER node
+
+EXPOSE 3000
+CMD ["pnpm", "start:dev"]
