@@ -1,0 +1,20 @@
+# Dependencies and build
+node_modules/
+dist/
+*.tsbuildinfo
+
+# Tests
+coverage/
+reports/
+.stryker-tmp/
+
+# Environment
+.env
+.env.*
+!.env.example
+
+# O.S. and editors
+.DS_Store
+Thumbs.db
+.idea/
+*.log
